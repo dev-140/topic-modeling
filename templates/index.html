@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Feedback Analytics Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-chart-line"></i>
+        <h2>Feedback<br />Analytics</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+          <i class="fas fa-home"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('single')">
+          <i class="fas fa-edit"></i>
+          <span>Single Analysis</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('bulk')">
+          <i class="fas fa-file-excel"></i>
+          <span>Bulk Analysis</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showSection('insights')">
+          <i class="fas fa-lightbulb"></i>
+          <span>Key Insights</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Final Project</p>
+        <p class="small">© 2025</p>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <h1 class="page-title">Student Feedback Analytics Dashboard</h1>
+          <p class="page-subtitle">
+            Comprehensive sentiment analysis and topic categorization system
+          </p>
+        </div>
+        <div class="top-bar-right">
+          <div class="date-time" id="currentDateTime"></div>
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <section id="dashboard-section" class="content-section active">
+        <div class="welcome-card">
+          <div class="welcome-content">
+            <h2>Welcome to Feedback Analytics</h2>
+            <p>
+              Analyze student feedback with advanced sentiment analysis and
+              topic categorization. Get actionable insights to improve
+              educational quality.
+            </p>
+            <div class="feature-grid">
+              <div class="feature-item">
+                <i class="fas fa-bolt"></i>
+                <div>
+                  <h4>Real-time Analysis</h4>
+                  <p>Instant feedback categorization</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-chart-pie"></i>
+                <div>
+                  <h4>Visual Analytics</h4>
+                  <p>Interactive charts and graphs</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-file-import"></i>
+                <div>
+                  <h4>Bulk Processing</h4>
+                  <p>Upload Excel files for batch analysis</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <i class="fas fa-brain"></i>
+                <div>
+                  <h4>AI-Powered</h4>
+                  <p>Advanced NLP sentiment detection</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-stats" id="quickStats" style="display: none">
+          <div class="stat-box">
+            <div class="stat-icon positive">
+              <i class="fas fa-smile"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Positive Feedback</span>
+              <span class="stat-value" id="dashPositive">0</span>
+              <span class="stat-change positive" id="dashPositivePct">0%</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-icon negative">
+              <i class="fas fa-frown"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Negative Feedback</span>
+              <span class="stat-value" id="dashNegative">0</span>
+              <span class="stat-change negative" id="dashNegativePct">0%</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-icon neutral">
+              <i class="fas fa-meh"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Neutral Feedback</span>
+              <span class="stat-value" id="dashNeutral">0</span>
+              <span class="stat-change neutral" id="dashNeutralPct">0%</span>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-icon total">
+              <i class="fas fa-comments"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Analyzed</span>
+              <span class="stat-value" id="dashTotal">0</span>
+              <span class="stat-change">Feedbacks</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Single Analysis Section -->
+      <section id="single-section" class="content-section">
+        <div class="section-header">
+          <h2><i class="fas fa-edit"></i> Single Feedback Analysis</h2>
+          <p>Analyze individual feedback text in real-time</p>
+        </div>
+
+        <div class="analysis-card">
+          <div class="input-group">
+            <label for="feedbackText"
+              ><i class="fas fa-pen"></i> Enter Feedback Text</label
+            >
+            <textarea
+              id="feedbackText"
+              placeholder="Type or paste feedback here... Example: 'The classroom facilities are excellent and the teacher explains concepts very clearly'"
+              rows="6"
+            ></textarea>
+            <div class="char-count">
+              <span id="charCount">0</span> characters
+            </div>
+          </div>
+          <button
+            id="analyzeBtn"
+            class="btn-primary"
+            onclick="analyzeFeedback()"
+          >
+            <i class="fas fa-search"></i> Analyze Feedback
+          </button>
+        </div>
+
+        <div id="results" class="results-card hidden">
+          <h3><i class="fas fa-chart-line"></i> Analysis Results</h3>
+          <div class="results-grid">
+            <div class="result-box">
+              <div class="result-header">
+                <i class="fas fa-tag"></i>
+                <span>Topic Category</span>
+              </div>
+              <div id="topic" class="result-badge"></div>
+            </div>
+            <div class="result-box">
+              <div class="result-header">
+                <i class="fas fa-smile"></i>
+                <span>Sentiment</span>
+              </div>
+              <div id="sentiment" class="result-badge"></div>
+            </div>
+            <div class="result-box">
+              <div class="result-header">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Polarity Score</span>
+              </div>
+              <div id="polarity" class="result-value-large"></div>
+              <div class="polarity-bar">
+                <div id="polarityFill" class="polarity-fill"></div>
+              </div>
+              <div class="polarity-labels">
+                <span>-1.0 (Negative)</span>
+                <span>0.0 (Neutral)</span>
+                <span>+1.0 (Positive)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="error" class="alert alert-error hidden"></div>
+      </section>
+
+      <!-- Bulk Analysis Section -->
+      <section id="bulk-section" class="content-section">
+        <div class="section-header">
+          <h2><i class="fas fa-file-excel"></i> Bulk Feedback Analysis</h2>
+          <p>Upload Excel files for comprehensive batch analysis</p>
+        </div>
+
+        <div class="upload-card">
+          <div class="upload-area" id="uploadArea">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Drag & Drop Excel File</h3>
+            <p>or click to browse (.xlsx, .xls)</p>
+            <input type="file" id="fileInput" accept=".xlsx,.xls" hidden />
+            <button
+              class="btn-secondary"
+              onclick="document.getElementById('fileInput').click()"
+            >
+              <i class="fas fa-folder-open"></i> Choose File
+            </button>
+            <div class="upload-info">
+              <i class="fas fa-info-circle"></i>
+              Maximum file size: 16MB
+            </div>
+          </div>
+          <div id="fileName" class="file-selected hidden">
+            <i class="fas fa-file-excel"></i>
+            <span id="fileNameText"></span>
+            <button onclick="clearFile()"><i class="fas fa-times"></i></button>
+          </div>
+          <button
+            id="uploadBtn"
+            class="btn-primary hidden"
+            onclick="uploadFile()"
+          >
+            <i class="fas fa-upload"></i> Analyze File
+          </button>
+        </div>
+
+        <div id="bulkResults" class="bulk-results hidden">
+          <div class="results-header">
+            <h3><i class="fas fa-chart-pie"></i> Analysis Results</h3>
+          </div>
+
+          <!-- Overview Stats -->
+          <div class="overview-stats">
+            <div class="overview-card primary">
+              <i class="fas fa-comments"></i>
+              <div>
+                <span class="overview-value" id="totalFeedbacks">0</span>
+                <span class="overview-label">Total Feedbacks</span>
+              </div>
+            </div>
+            <div class="overview-card success">
+              <i class="fas fa-smile"></i>
+              <div>
+                <span class="overview-value" id="positiveCount">0</span>
+                <span class="overview-label">Positive</span>
+                <span class="overview-pct" id="positivePct"></span>
+              </div>
+            </div>
+            <div class="overview-card danger">
+              <i class="fas fa-frown"></i>
+              <div>
+                <span class="overview-value" id="negativeCount">0</span>
+                <span class="overview-label">Negative</span>
+                <span class="overview-pct" id="negativePct"></span>
+              </div>
+            </div>
+            <div class="overview-card neutral-card">
+              <i class="fas fa-meh"></i>
+              <div>
+                <span class="overview-value" id="neutralCount">0</span>
+                <span class="overview-label">Neutral</span>
+                <span class="overview-pct" id="neutralPct"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Metrics -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <div class="metric-content">
+                <span class="metric-label">Average Polarity</span>
+                <span class="metric-value" id="avgPolarity">0.00</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon positive">
+                <i class="fas fa-arrow-up"></i>
+              </div>
+              <div class="metric-content">
+                <span class="metric-label">Most Positive Topic</span>
+                <span class="metric-value" id="mostPositiveTopic">-</span>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon negative">
+                <i class="fas fa-arrow-down"></i>
+              </div>
+              <div class="metric-content">
+                <span class="metric-label">Most Negative Topic</span>
+                <span class="metric-value" id="mostNegativeTopic">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Section -->
+          <div class="charts-container">
+            <h3 class="section-title">
+              <i class="fas fa-chart-bar"></i> Visual Analytics
+            </h3>
+            <div class="charts-grid">
+              <div class="chart-card">
+                <h4>Sentiment Distribution</h4>
+                <img id="sentimentPie" alt="Sentiment Distribution" />
+              </div>
+              <div class="chart-card">
+                <h4>Feedback by Topic</h4>
+                <img id="topicBar" alt="Topic Distribution" />
+              </div>
+              <div class="chart-card">
+                <h4>Negative Feedback Rate</h4>
+                <img id="negativePercentage" alt="Negative Percentage" />
+              </div>
+              <div class="chart-card">
+                <h4>Sentiment Across Topics</h4>
+                <img id="sentimentByTopic" alt="Sentiment by Topic" />
+              </div>
+              <div class="chart-card">
+                <h4>Polarity Distribution</h4>
+                <img id="polarityHistogram" alt="Polarity Histogram" />
+              </div>
+              <div class="chart-card">
+                <h4>Average Polarity by Topic</h4>
+                <img id="avgPolarityChart" alt="Average Polarity" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Top/Bottom Feedbacks -->
+          <div class="feedback-highlights">
+            <div class="highlight-section">
+              <h3 class="section-title positive">
+                <i class="fas fa-star"></i> Top 5 Positive Feedbacks
+              </h3>
+              <div id="topPositive" class="feedback-list"></div>
+            </div>
+            <div class="highlight-section">
+              <h3 class="section-title negative">
+                <i class="fas fa-exclamation-triangle"></i> Top 5 Negative
+                Feedbacks (Needs Attention)
+              </h3>
+              <div id="topNegative" class="feedback-list"></div>
+            </div>
+          </div>
+
+          <!-- Sample Feedbacks -->
+          <div class="sample-container">
+            <h3 class="section-title">
+              <i class="fas fa-list"></i> Sample Analyzed Feedbacks (First 10)
+            </h3>
+            <div id="sampleFeedbacks" class="sample-grid"></div>
+          </div>
+        </div>
+
+        <div id="bulkError" class="alert alert-error hidden"></div>
+      </section>
+
+      <!-- Insights Section -->
+      <section id="insights-section" class="content-section">
+        <div class="section-header">
+          <h2>
+            <i class="fas fa-lightbulb"></i> Key Insights & Recommendations
+          </h2>
+          <p>AI-generated insights based on your latest analysis</p>
+        </div>
+
+        <div id="insightsContent" class="insights-empty">
+          <i class="fas fa-chart-line"></i>
+          <h3>No Analysis Data Yet</h3>
+          <p>
+            Perform a bulk analysis to generate insights and recommendations
+          </p>
+          <button class="btn-primary" onclick="showSection('bulk')">
+            <i class="fas fa-upload"></i> Start Bulk Analysis
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Chart Modal -->
+    <div id="chartModal" class="chart-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalChartTitle"></h3>
+          <button class="modal-close" onclick="closeChartModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <img id="modalChartImage" alt="Chart" />
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeChartModal()">
+            <i class="fas fa-times"></i> Close
+          </button>
+          <button class="btn-primary" onclick="downloadChart()">
+            <i class="fas fa-download"></i> Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
